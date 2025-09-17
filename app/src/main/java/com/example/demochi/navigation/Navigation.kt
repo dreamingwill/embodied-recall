@@ -8,13 +8,19 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.demochi.screens.CapturingScreen
 import com.example.demochi.screens.MomentReviewScreen
 import com.example.demochi.screens.SceneSelectionScreen
 
 object Destinations {
     const val SCENE_SELECTION = "scene_selection"
+    const val CAPTURING = "capturing/{sceneId}"
     const val MOMENT_REVIEW = "moment_review/{sceneId}"
 
+    fun capturingRoute(sceneId: String): String {
+        return "capturing/$sceneId"
+    }
+    
     fun momentReviewRoute(sceneId: String): String {
         return "moment_review/$sceneId"
     }
@@ -30,7 +36,21 @@ fun AppNavigation() {
         startDestination = Destinations.SCENE_SELECTION
     ) {
         composable(Destinations.SCENE_SELECTION) {
-            SceneSelectionScreen(onSceneSelected = actions.navigateToMomentReview)
+            SceneSelectionScreen(onSceneSelected = actions.navigateToCapturing)
+        }
+        
+        composable(
+            route = Destinations.CAPTURING,
+            arguments = listOf(
+                navArgument("sceneId") { type = NavType.StringType }
+            )
+        ) { backStackEntry ->
+            val sceneId = backStackEntry.arguments?.getString("sceneId") ?: "default"
+            CapturingScreen(
+                sceneId = sceneId,
+                onViewCapturedMoments = actions.navigateToMomentReview,
+                onEndSession = actions.navigateToSceneSelection
+            )
         }
         
         composable(
@@ -49,8 +69,20 @@ fun AppNavigation() {
 }
 
 class NavigationActions(private val navController: NavHostController) {
+    val navigateToCapturing: (String) -> Unit = { sceneId ->
+        navController.navigate(Destinations.capturingRoute(sceneId))
+    }
+    
     val navigateToMomentReview: (String) -> Unit = { sceneId ->
         navController.navigate(Destinations.momentReviewRoute(sceneId))
+    }
+    
+    val navigateToSceneSelection: () -> Unit = {
+        navController.navigate(Destinations.SCENE_SELECTION) {
+            popUpTo(Destinations.SCENE_SELECTION) {
+                inclusive = true
+            }
+        }
     }
     
     val navigateBack: () -> Unit = {

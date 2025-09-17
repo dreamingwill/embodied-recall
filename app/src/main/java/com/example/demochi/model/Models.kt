@@ -25,17 +25,24 @@ object MockData {
 
     val moments = mapOf(
         "badminton" to listOf(
-            Moment(1, "3:25 PM", "High-five, Laughing", "https://placehold.co/600x400/a0c4ff/ffffff?text=Badminton+Moment+1"),
-            Moment(2, "3:28 PM", "Waving Hand", "https://placehold.co/600x400/bde0fe/ffffff?text=Badminton+Moment+2"),
-            Moment(3, "3:31 PM", "Jumping Smash", "https://placehold.co/600x400/caffbf/ffffff?text=Badminton+Moment+3")
+            Moment(1, "3:25 PM", "High-five, Laughing", "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/badminton1.png"),
+            Moment(2, "3:28 PM", "Waving Hand", "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/badminton2.png")
         ),
         "party" to listOf(
-            Moment(4, "7:15 PM", "Cheers", "https://placehold.co/600x400/ffc6ff/ffffff?text=Party+Moment+1"),
-            Moment(5, "7:40 PM", "Big Laugh", "https://placehold.co/600x400/ffd6a5/ffffff?text=Party+Moment+2")
+            Moment(3, "7:15 PM", "Cheers", "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/party1.png"),
+            Moment(4, "7:40 PM", "Big Laugh", "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/party2.png")
+        ),
+        "workout" to listOf(
+            Moment(5, "6:30 AM", "Intense Training", "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/workout1.png"),
+            Moment(6, "6:45 AM", "Achievement Moment", "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/workout2.png")
+        ),
+        "food" to listOf(
+            Moment(7, "12:30 PM", "Delicious Meal", "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/foodie1.png"),
+            Moment(8, "1:15 PM", "Food Appreciation", "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/foodie2.png")
         ),
         "default" to listOf(
-            Moment(6, "10:05 AM", "Surprised Look", "https://placehold.co/600x400/fdffb6/ffffff?text=Special+Moment"),
-            Moment(7, "10:12 AM", "Focused Look", "https://placehold.co/600x400/ffadad/ffffff?text=Special+Moment")
+            Moment(9, "10:05 AM", "Surprised Look", "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/badminton1.png"),
+            Moment(10, "10:12 AM", "Focused Look", "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/party1.png")
         )
     )
 }

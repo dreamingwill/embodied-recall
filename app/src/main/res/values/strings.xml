@@ -3,7 +3,7 @@
     <string name="ring_glasses_status">Ring-Glasses Status</string>
     <string name="ring">Ring</string>
     <string name="glasses">Glasses</string>
-    <string name="connected">Connected ✅</string>
+    <string name="connected">Connected</string>
     <string name="select_scene">Select Your Current Scene</string>
     <string name="or">or</string>
     <string name="custom_scene_hint">Enter custom scene, e.g., Picnic</string>
@@ -16,4 +16,9 @@
     <string name="key_action">✨ Key Action: %1$s</string>
     <string name="discard">🗑️ Discard</string>
     <string name="keep">❤️ Keep</string>
+    <string name="monitoring">Monitoring...</string>
+    <string name="scene_label">Scene: %1$s</string>
+    <string name="monitoring_description">EmbodiedRecall is active, looking for subconscious cues to automatically capture moments.</string>
+    <string name="view_captured_moments">View Captured Moments (%1$d)</string>
+    <string name="end_session">End Session</string>
 </resources>

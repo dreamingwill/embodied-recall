@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MomentLens App Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .scene-card, .action-button {
+            transition: all 0.2s ease-in-out;
+        }
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .scene-card.selected {
+            transform: scale(1.05);
+            border-color: #2563eb; /* Tailwind blue-600 */
+            background-color: #eff6ff; /* Tailwind blue-50 */
+        }
+        .moment-card {
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+        .moment-card.removing {
+            transform: scale(0.95);
+            opacity: 0;
+        }
+        .tab.active {
+            border-bottom-color: #2563eb;
+            color: #2563eb;
+        }
+        .tab {
+            border-bottom-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-200 flex items-center justify-center min-h-screen">
+
+    <!-- Mobile App Frame -->
+    <div class="w-full max-w-sm h-[800px] bg-white rounded-3xl shadow-2xl overflow-hidden relative border-8 border-black">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-6 bg-black rounded-b-xl z-20">
+             <div class="absolute top-2 left-8 w-3 h-3 bg-gray-800 rounded-full"></div>
+        </div>
+
+        <!-- Page 1: Scene Selection -->
+        <div id="page1" class="w-full h-full flex flex-col p-4 pt-10 bg-gray-50">
+            <!-- Header Status -->
+            <div class="text-center p-4 bg-white rounded-xl shadow-sm mb-6 border border-gray-100">
+                <h2 class="text-lg font-bold text-gray-800 mb-2">Ring-Glasses Status</h2>
+                <div class="flex justify-center space-x-6 text-sm text-gray-600">
+                    <span class="flex items-center"><i class="fa-solid fa-ring text-blue-500 mr-2"></i>Ring: <span class="font-semibold text-green-600 ml-1">Connected ✅</span></span>
+                    <span class="flex items-center"><i class="fa-solid fa-glasses text-blue-500 mr-2"></i>Glasses: <span class="font-semibold text-green-600 ml-1">Connected ✅</span></span>
+                </div>
+            </div>
+
+            <!-- Scene Selection -->
+            <div class="flex-grow">
+                <h1 class="text-xl font-bold text-center text-gray-800 mb-4">Select Your Current Scene</h1>
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="scene-card cursor-pointer p-3 bg-white rounded-xl shadow-sm border-2 border-transparent" onclick="selectScene(this, 'Workout')">
+                        <span class="text-4xl">💪</span>
+                        <p class="mt-1 text-sm font-semibold text-gray-700">Workout</p>
+                    </div>
+                    <div class="scene-card cursor-pointer p-3 bg-white rounded-xl shadow-sm border-2 border-transparent" onclick="selectScene(this, 'Party')">
+                        <span class="text-4xl">🎉</span>
+                        <p class="mt-1 text-sm font-semibold text-gray-700">Party</p>
+                    </div>
+                    <div class="scene-card cursor-pointer p-3 bg-white rounded-xl shadow-sm border-2 border-transparent" onclick="selectScene(this, 'Badminton')">
+                        <span class="text-4xl">🏸</span>
+                        <p class="mt-1 text-sm font-semibold text-gray-700">Badminton</p>
+                    </div>
+                    <div class="scene-card cursor-pointer p-3 bg-white rounded-xl shadow-sm border-2 border-transparent" onclick="selectScene(this, 'Family Time')">
+                        <span class="text-4xl">👨‍👩‍👧‍👦</span>
+                        <p class="mt-1 text-sm font-semibold text-gray-700">Family Time</p>
+                    </div>
+                    <div class="scene-card cursor-pointer p-3 bg-white rounded-xl shadow-sm border-2 border-transparent" onclick="selectScene(this, 'Foodie')">
+                        <span class="text-4xl">🍽️</span>
+                        <p class="mt-1 text-sm font-semibold text-gray-700">Foodie</p>
+                    </div>
+                    <div class="scene-card cursor-pointer p-3 bg-white rounded-xl shadow-sm border-2 border-transparent" onclick="selectScene(this, 'Travel')">
+                        <span class="text-4xl">✈️</span>
+                        <p class="mt-1 text-sm font-semibold text-gray-700">Travel</p>
+                    </div>
+                </div>
+
+                <p class="text-center text-gray-500 my-4">or</p>
+
+                <input id="customScene" type="text" placeholder="Enter custom scene, e.g., Picnic" class="w-full p-3 text-center border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+            </div>
+
+            <!-- Action Button -->
+            <button id="startButton" class="action-button w-full bg-blue-600 text-white font-bold py-4 rounded-xl shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled onclick="startCapture()">
+                Start Capturing Moments
+            </button>
+        </div>
+
+        <!-- Page 2: Review & Curation -->
+        <div id="page2" class="w-full h-full flex-col p-4 pt-10 bg-gray-50 hidden">
+            <!-- Header -->
+            <div class="flex items-center pb-3 border-b border-gray-200">
+                <button onclick="goBack()" class="text-blue-600 hover:text-blue-800"><i class="fa-solid fa-chevron-left mr-2"></i>Back</button>
+                <h1 id="reviewTitle" class="flex-grow text-center text-lg font-bold text-gray-800">Review Moments</h1>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex mt-4 border-b border-gray-200">
+                <div class="tab active py-2 px-4 font-semibold text-gray-600 cursor-pointer border-b-2">Pending (<span id="pendingCount">4</span>)</div>
+                <div class="tab py-2 px-4 font-semibold text-gray-600 cursor-pointer border-b-2">Kept (<span id="keptCount">0</span>)</div>
+            </div>
+
+            <!-- Moment Cards List -->
+            <div id="momentList" class="flex-grow overflow-y-auto mt-4 space-y-4 pr-1">
+                <!-- Cards will be injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const startButton = document.getElementById('startButton');
+        const customSceneInput = document.getElementById('customScene');
+        const reviewTitle = document.getElementById('reviewTitle');
+        const momentList = document.getElementById('momentList');
+        const pendingCountEl = document.getElementById('pendingCount');
+        const keptCountEl = document.getElementById('keptCount');
+        
+        let selectedScene = null;
+        let pendingCount = 0;
+        let keptCount = 0;
+
+        const momentsData = {
+            'Badminton': [
+                { id: 1, time: '3:25 PM', action: 'High-five, Laughing', img: 'https://placehold.co/600x400/a0c4ff/ffffff?text=Badminton+Moment+1' },
+                { id: 2, time: '3:28 PM', action: 'Waving Hand', img: 'https://placehold.co/600x400/bde0fe/ffffff?text=Badminton+Moment+2' },
+                { id: 3, time: '3:31 PM', action: 'Jumping Smash', img: 'https://placehold.co/600x400/caffbf/ffffff?text=Badminton+Moment+3' },
+            ],
+            'Party': [
+                { id: 4, time: '7:15 PM', action: 'Cheers', img: 'https://placehold.co/600x400/ffc6ff/ffffff?text=Party+Moment+1' },
+                { id: 5, time: '7:40 PM', action: 'Big Laugh', img: 'https://placehold.co/600x400/ffd6a5/ffffff?text=Party+Moment+2' },
+            ],
+            'Default': [
+                 { id: 6, time: '10:05 AM', action: 'Surprised Look', img: 'https://placehold.co/600x400/fdffb6/ffffff?text=Special+Moment' },
+                 { id: 7, time: '10:12 AM', action: 'Focused Look', img: 'https://placehold.co/600x400/ffadad/ffffff?text=Special+Moment' },
+            ]
+        };
+
+
+        function selectScene(element, sceneName) {
+            document.querySelectorAll('.scene-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedScene = sceneName;
+            customSceneInput.value = '';
+            startButton.disabled = false;
+        }
+        
+        customSceneInput.addEventListener('input', () => {
+             if(customSceneInput.value.trim() !== '') {
+                document.querySelectorAll('.scene-card').forEach(card => card.classList.remove('selected'));
+                selectedScene = customSceneInput.value.trim();
+                startButton.disabled = false;
+             } else {
+                startButton.disabled = true;
+                selectedScene = null;
+             }
+        });
+
+        function startCapture() {
+            if (!selectedScene) return;
+            reviewTitle.textContent = `Reviewing Moments from "${selectedScene}"`;
+            
+            // Populate moments for the selected scene
+            populateMoments(momentsData[selectedScene] || momentsData['Default']);
+
+            page1.classList.add('hidden');
+            page2.classList.remove('hidden');
+        }
+
+        function goBack() {
+            page2.classList.add('hidden');
+            page1.classList.remove('hidden');
+            selectedScene = null;
+            document.querySelectorAll('.scene-card').forEach(card => card.classList.remove('selected'));
+            customSceneInput.value = '';
+            startButton.disabled = true;
+        }
+
+        function populateMoments(moments) {
+            momentList.innerHTML = '';
+            pendingCount = moments.length;
+            keptCount = 0;
+            updateCounts();
+
+            moments.forEach(moment => {
+                const card = document.createElement('div');
+                card.id = `moment-${moment.id}`;
+                card.className = 'moment-card bg-white rounded-xl shadow-md overflow-hidden p-4 border border-gray-100';
+                card.innerHTML = `
+                    <div class="relative">
+                        <img class="w-full h-40 object-cover rounded-lg" src="${moment.img}" alt="Moment Thumbnail">
+                        <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center">
+                            <i class="fa-solid fa-play text-white text-4xl opacity-80"></i>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <p class="text-sm text-gray-500">${moment.time}</p>
+                        <p class="text-md font-semibold text-gray-800 mt-1">✨ Key Action: ${moment.action}</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mt-4 text-center">
+                        <button onclick="handleDecision(${moment.id}, 'discard')" class="py-2 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition">🗑️ Discard</button>
+                        <button onclick="handleDecision(${moment.id}, 'keep')" class="py-2 bg-blue-100 text-blue-700 font-semibold rounded-lg hover:bg-blue-200 transition">❤️ Keep</button>
+                    </div>
+                `;
+                momentList.appendChild(card);
+            });
+        }
+        
+        function handleDecision(momentId, decision) {
+            const card = document.getElementById(`moment-${momentId}`);
+            if (!card) return;
+            
+            card.classList.add('removing');
+            
+            setTimeout(() => {
+                card.remove();
+                pendingCount--;
+                if(decision === 'keep') {
+                    keptCount++;
+                }
+                updateCounts();
+            }, 300); // Match transition duration
+        }
+
+        function updateCounts() {
+            pendingCountEl.textContent = pendingCount;
+            keptCountEl.textContent = keptCount;
+        }
+
+    </script>
+</body>
+</html>
+

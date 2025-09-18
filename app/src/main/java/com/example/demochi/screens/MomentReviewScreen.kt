@@ -61,6 +61,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import kotlinx.coroutines.launch
 import com.example.demochi.R
+import com.example.demochi.components.VideoPlayer
 import com.example.demochi.model.MockData
 import com.example.demochi.model.Moment
 import com.example.demochi.ui.theme.Blue100
@@ -246,6 +247,7 @@ fun MomentCard(
     onDiscard: () -> Unit = {}
 ) {
     var visible by remember { mutableStateOf(true) }
+    var showVideo by remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
     
     AnimatedVisibility(
@@ -259,36 +261,52 @@ fun MomentCard(
             colors = CardDefaults.cardColors(containerColor = Color.White)
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                // Image with play button overlay
+                // Video or Image with play button overlay
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(200.dp)
                         .clip(RoundedCornerShape(8.dp))
                         .background(Gray100)
+                        .clickable { 
+                            if (moment.videoUrl != null) {
+                                showVideo = !showVideo
+                            }
+                        }
                 ) {
-                    AsyncImage(
-                        model = ImageRequest.Builder(LocalContext.current)
-                            .data(moment.imageUrl)
-                            .crossfade(true)
-                            .build(),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                    
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(Color.Black.copy(alpha = 0.2f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.PlayArrow,
-                            contentDescription = null,
-                            tint = Color.White,
-                            modifier = Modifier.size(48.dp)
+                    if (showVideo && moment.videoUrl != null) {
+                        VideoPlayer(
+                            videoUrl = moment.videoUrl,
+                            modifier = Modifier.fillMaxSize(),
+                            autoPlay = true
                         )
+                    } else {
+                        AsyncImage(
+                            model = ImageRequest.Builder(LocalContext.current)
+                                .data(moment.imageUrl)
+                                .crossfade(true)
+                                .build(),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                        
+                        // 只有当有视频URL时才显示播放按钮
+                        if (moment.videoUrl != null) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(Color.Black.copy(alpha = 0.2f)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.PlayArrow,
+                                    contentDescription = null,
+                                    tint = Color.White,
+                                    modifier = Modifier.size(48.dp)
+                                )
+                            }
+                        }
                     }
                 }
                 

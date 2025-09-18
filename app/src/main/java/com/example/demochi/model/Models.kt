@@ -26,12 +26,12 @@ object MockData {
 
     val moments = mapOf(
         "badminton" to listOf(
-            Moment(1, "3:25 PM", "High-five, Laughing", 
+            Moment(1, "3:25 PM", "Jumping",
                    "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/badminton1.png",
-                   "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/4031B995-25E6-449D-B415-44F285A584EB.mp4"),
-            Moment(2, "3:28 PM", "Waving Hand", 
+                   "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/1195_1758196978.mp4"),
+            Moment(2, "3:28 PM", "Smash",
                    "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/badminton2.png",
-                   "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/IMG_4307.mov")
+                   "https://zrh-personal.oss-cn-shanghai.aliyuncs.com/EmbodiedRecallDemo/1196_1758196985.mp4")
         ),
         "party" to listOf(
             Moment(3, "7:15 PM", "Cheers", 

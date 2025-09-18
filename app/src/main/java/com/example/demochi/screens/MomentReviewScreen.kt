@@ -62,6 +62,8 @@ import coil.request.ImageRequest
 import kotlinx.coroutines.launch
 import com.example.demochi.R
 import com.example.demochi.components.VideoPlayer
+import com.example.demochi.components.VideoScaleType
+import com.example.demochi.components.VideoThumbnail
 import com.example.demochi.model.MockData
 import com.example.demochi.model.Moment
 import com.example.demochi.ui.theme.Blue100
@@ -278,18 +280,30 @@ fun MomentCard(
                         VideoPlayer(
                             videoUrl = moment.videoUrl,
                             modifier = Modifier.fillMaxSize(),
-                            autoPlay = true
+                            autoPlay = true,
+                            scaleType = VideoScaleType.FILL
                         )
                     } else {
-                        AsyncImage(
-                            model = ImageRequest.Builder(LocalContext.current)
-                                .data(moment.imageUrl)
-                                .crossfade(true)
-                                .build(),
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize()
-                        )
+                        if (moment.videoUrl != null) {
+                            // 显示视频的第一帧作为缩略图
+                            VideoThumbnail(
+                                videoUrl = moment.videoUrl,
+                                fallbackImageUrl = moment.imageUrl,
+                                modifier = Modifier.fillMaxSize(),
+                                contentScale = ContentScale.Crop
+                            )
+                        } else {
+                            // 显示普通图片
+                            AsyncImage(
+                                model = ImageRequest.Builder(LocalContext.current)
+                                    .data(moment.imageUrl)
+                                    .crossfade(true)
+                                    .build(),
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
                         
                         // 只有当有视频URL时才显示播放按钮
                         if (moment.videoUrl != null) {
